@@ -1,0 +1,14 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+networking:
+  disableDefaultCNI: true # Нужно для установки Cilium/Calico под NetworkPolicy
+nodes:
+- role: control-plane
+  extraMounts:
+  - hostPath: ./audit
+    containerPath: /etc/kubernetes/audit
+  - hostPath: ./seccomp
+    containerPath: /var/lib/kubelet/seccomp
+  - hostPath: ./encryption
+    containerPath: /etc/kubernetes/encryption
+- role: worker
